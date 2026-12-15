@@ -80,27 +80,29 @@ while running:
 
     # ---------------------------
     # sun turns into a pumpkin after the eclipse
-
-    if mooncircle_x < 100:
-
+    def draw_pumpkin():
         # orange pumpkin
-        pygame.draw.circle(screen, (255, 120, 0), (400, 100), 80)
+            pygame.draw.circle(screen, (255, 120, 0), (400, 100), 80)
+    
+            # pumpkin leaf or stem whatever
+            pygame.draw.rect(screen, (40, 120, 30), (390, 10, 20, 25))
+    
+            # eye left
+            pygame.draw.polygon(screen, (0, 0, 0), [(350, 75), (380, 75), (365, 105)])
+    
+            # eye right
+            pygame.draw.polygon(screen, (0, 0, 0), [(400, 75), (430, 75), (415, 105)])
+    
+            # mouth
+            pygame.draw.rect(screen, (0, 0, 0), (365, 125, 90, 15))
+    
 
-        # pumpkin leaf or stem whatever
-        pygame.draw.rect(screen, (40, 120, 30), (390, 10, 20, 25))
-
-        # eye left
-        pygame.draw.polygon(screen, (0, 0, 0), [(350, 75), (380, 75), (365, 105)])
-
-        # eye right
-        pygame.draw.polygon(screen, (0, 0, 0), [(400, 75), (430, 75), (415, 105)])
-
-        # mouth
-        pygame.draw.rect(screen, (0, 0, 0), (365, 125, 90, 15))
+        
 
     # ---------------------------
 
     # must be the last two lines of the game loop
+    draw_pumpkin()
     pygame.display.flip()
     clock.tick(60)
 
